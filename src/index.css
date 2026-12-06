@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --studio-bg: #080B18;
+    --studio-surface: #0F1429;
+    --studio-panel: #121730;
+    --studio-elevated: #191F3D;
+    --studio-border: rgba(139, 92, 246, 0.2);
+    --studio-border-strong: rgba(139, 92, 246, 0.42);
+    --studio-accent-blue: #38BDF8;
+    --studio-accent-purple: #8B5CF6;
+    --studio-text: #F1F5F9;
+    --studio-muted: #94A3B8;
+  }
+
+  html {
+    font-family: 'Sora', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38BDF8;
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark Studio Subtle Mesh Background */
+.studio-hero-bg {
+  background:
+    radial-gradient(ellipse 72% 54% at 50% 18%, rgba(139, 92, 246, 0.22) 0%, rgba(56, 189, 248, 0.08) 42%, transparent 74%),
+    radial-gradient(circle at 82% 28%, rgba(56, 189, 248, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, #080B18 0%, #0D1126 55%, #090C1B 100%);
+}
+
+/* Transparency checkerboard for canvas stage */
+.canvas-bg-checker {
+  background-color: #0D1122;
+  background-image:
+    linear-gradient(45deg, #161C34 25%, transparent 25%),
+    linear-gradient(-45deg, #161C34 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #161C34 75%),
+    linear-gradient(-45deg, transparent 75%, #161C34 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.canvas-bg-dark {
+  background: radial-gradient(circle at 50% 45%, #151B36 0%, #090D1D 78%);
+}
+
+.canvas-bg-obsidian {
+  background-color: #05070E;
+}
+
+.canvas-bg-light {
+  background-color: #E2E8F0;
+}
+
+/* Studio Range Sliders */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].studio-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(139, 92, 246, 0.45));
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 2.5px solid #8B5CF6;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.55);
+  margin-top: -6px;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.14s ease;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  border-color: #38BDF8;
+}
+
+input[type='range'].studio-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(139, 92, 246, 0.45));
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 2.5px solid #8B5CF6;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.55);
+}
+
+/* Custom sleek scrollbars */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 20, 41, 0.5);
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+/* Neon Portal / Liquid Morph Page Transition Overlay */
+@keyframes neonPortalIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.975);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes liquidMorphPulse {
+  0% {
+    border-radius: 42% 58% 64% 36% / 44% 38% 62% 56%;
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.72;
+  }
+  50% {
+    border-radius: 56% 44% 38% 62% / 58% 48% 52% 42%;
+    transform: scale(1.06) rotate(12deg);
+    opacity: 0.9;
+  }
+  100% {
+    border-radius: 42% 58% 64% 36% / 44% 38% 62% 56%;
+    transform: scale(0.92) rotate(0deg);
+    opacity: 0.72;
+  }
+}
+
+.portal-enter {
+  animation: neonPortalIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.liquid-morph-orb {
+  animation: liquidMorphPulse 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
